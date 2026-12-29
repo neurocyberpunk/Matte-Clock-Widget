@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- To offer the apps of the phone that a touch on a widget can open. -->
+    <queries><intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent></queries>
+    <application android:label="@string/app" android:icon="@drawable/icon" android:theme="@style/App" android:allowBackup="false" android:supportsRtl="true" android:localeConfig="@xml/locales">
+        <activity android:name=".MainActivity" android:exported="true" android:screenOrientation="portrait" android:launchMode="singleTask" android:configChanges="locale|layoutDirection">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+        </activity>
+        <!-- Opened by the home screen from a placed widget. -->
+        <activity android:name=".CoinActivity" android:exported="true" android:label="@string/pair" android:theme="@style/Clear" android:screenOrientation="portrait" android:excludeFromRecents="true" android:taskAffinity="">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" /></intent-filter>
+        </activity>
+        <!-- Asks which app a part of a widget shall open. -->
+        <activity android:name=".TapActivity" android:exported="false" android:label="@string/touch" android:theme="@style/Clear" android:screenOrientation="portrait" android:excludeFromRecents="true" android:taskAffinity="" />
+        <!-- The names of the four classes stay: the phone knows the placed widgets by them. The first one also keeps the time for all. -->
+        <receiver android:name=".ClockWidget" android:exported="true" android:label="@string/dial">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.LOCALE_CHANGED" />
+            </intent-filter>
+            <!-- An app that a widget opened may be gone. -->
+            <intent-filter><action android:name="android.intent.action.PACKAGE_FULLY_REMOVED" /><data android:scheme="package" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info" />
+        </receiver>
+        <receiver android:name=".PagesWidget" android:exported="true" android:label="@string/pages">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/pages_info" />
+        </receiver>
+        <receiver android:name=".GaugesWidget" android:exported="true" android:label="@string/gauges">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/gauges_info" />
+        </receiver>
+        <receiver android:name=".HorizonWidget" android:exported="true" android:label="@string/horizon">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/horizon_info" />
+        </receiver>
+        <service android:name=".FeedJob" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
+    </application>
+</manifest>

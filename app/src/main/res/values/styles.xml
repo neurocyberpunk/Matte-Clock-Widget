@@ -1,0 +1,26 @@
+<resources>
+    <style name="App" parent="android:Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowBackground">#1B1C21</item>
+        <item name="android:windowSplashScreenBackground">#1B1C21</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+    <!-- A sheet from below, and the settings of a widget, which are nothing but such a sheet. -->
+    <style name="Sheet" parent="App">
+        <item name="android:windowIsTranslucent">true</item><item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">true</item><item name="android:backgroundDimAmount">0.5</item><item name="android:windowAnimationStyle">@android:style/Animation.InputMethod</item>
+    </style>
+    <style name="Clear" parent="App">
+        <item name="android:windowIsTranslucent">true</item><item name="android:windowBackground">@android:color/transparent</item><item name="android:windowAnimationStyle">@null</item>
+    </style>
+    <style name="Digit">
+        <item name="android:layout_width">match_parent</item><item name="android:layout_height">match_parent</item>
+        <item name="android:gravity">center</item><item name="android:includeFontPadding">false</item><item name="android:maxLines">1</item>
+        <item name="android:textSize">80dp</item><item name="android:fontFamily">google-sans</item><item name="android:textStyle">bold</item><item name="android:fontFeatureSettings">tnum</item>
+    </style>
+    <style name="Line">
+        <item name="android:layout_width">match_parent</item><item name="android:layout_height">match_parent</item>
+        <item name="android:gravity">center_vertical</item><item name="android:includeFontPadding">false</item><item name="android:maxLines">1</item><item name="android:ellipsize">end</item>
+        <item name="android:fontFamily">google-sans</item>
+    </style>
+</resources>

@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-selector xmlns:android="http://schemas.android.com/apk/res/android"><item android:id="@+id/on" android:state_enabled="true" android:drawable="@drawable/num_1" /><item android:id="@+id/off" android:drawable="@drawable/num_0" /><transition android:fromId="@id/on" android:toId="@id/off" android:drawable="@drawable/flow_10" /></animated-selector>

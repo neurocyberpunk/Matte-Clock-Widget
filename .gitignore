@@ -33,3 +33,15 @@ google-services.json
 
 # Android Profiling
 *.hprof
+
+# The released app itself is part of the repository
+!download/*.apk
+
+# The key that signs the releases: never publish it
+keystore.properties
+*.p12
+*.pem
+
+# Python and other computers
+__pycache__/
+.DS_Store

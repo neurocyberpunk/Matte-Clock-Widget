@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+<item android:state_enabled="false"><set><objectAnimator android:propertyName="alpha" android:duration="320" android:startOffset="640" android:valueFrom="0" android:valueTo="1" android:valueType="floatType" android:interpolator="@android:interpolator/accelerate_decelerate" /></set></item>
+<item><set><objectAnimator android:propertyName="alpha" android:duration="260" android:startOffset="960" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" android:interpolator="@android:interpolator/accelerate_decelerate" /></set></item></selector>
