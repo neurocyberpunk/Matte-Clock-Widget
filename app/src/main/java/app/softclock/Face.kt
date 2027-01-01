@@ -333,14 +333,21 @@ abstract class Face(
             if (old != null) views.setTextViewText(k[2 - side], old)
         }
 
-    /** A thin digit whose stroke flows into the next one. */
+    /**
+     * A thin digit whose stroke flows into the next one. The screen itself moves the stroke, and
+     * only where the widget is seen. So the still digit that follows it is set as well.
+     */
     protected fun flow(name: String, k: IntArray, digit: Char) =
         over(name, k[0], digit.toString()) { side, now, old ->
-            val way =
-                if (old.isNullOrEmpty()) "num_$now"
-                else "to_${if (old == " ") "x" else old}${now}_${if (side == 0) "a" else "b"}"
-            val id = way(way).let { if (it == 0) way("num_$now") else it }
-            for (i in 1..2) views.setInt(k[i], "setBackgroundResource", id)
+            val still = way("num_$now")
+            val to =
+                if (old.isNullOrEmpty()) 0
+                else
+                    way("to_${if (old == " ") "x" else old}${now}_${if (side == 0) "a" else "b"}")
+            for (i in 1..2) {
+                views.setInt(k[i], "setBackgroundResource", if (to == 0) still else to)
+                views.setInt(k[i + 2 + 2 * side], "setBackgroundResource", still)
+            }
         }
 
     private fun way(name: String) = ctx.resources.getIdentifier(name, "drawable", ctx.packageName)

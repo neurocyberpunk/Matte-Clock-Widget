@@ -20,8 +20,8 @@ android {
         applicationId = "app.softclock"
         minSdk = 33
         targetSdk = 35
-        versionCode = 5
-        versionName = "1.3.1"
+        versionCode = 6
+        versionName = "1.3.2"
     }
     // The same key must sign every later version, or the phone refuses to update the app. It stays
     // out of the repository.
@@ -56,6 +56,11 @@ android {
                     exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
                     showStackTraces = false
                 }
+                it.systemProperty(
+                    "robolectric.dependency.repo.url",
+                    "https://maven-central.storage-download.googleapis.com/maven2",
+                )
+                it.systemProperty("robolectric.dependency.repo.id", "mirror")
             }
         }
     }

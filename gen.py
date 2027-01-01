@@ -157,10 +157,13 @@ sides(
     prop("alpha", 1800, 0, 1, 300, "accelerate_decelerate"),
     prop("alpha", 1200, 1, 0, 0, "accelerate_decelerate"),
 )
-# A page of the calendar is torn off upward; the next one lay under it.
+# A page of the calendar is torn off upward; the next one lay under it. That one was torn off the
+# last time, so it has to be laid flat again.
 sides(
     "tear",
-    prop("alpha", 1, 0, 1, 0, "linear") + prop("translationZ", 1, 0, 0, 0, "linear", "dp"),
+    prop("alpha", 1, 0, 1, 0, "linear")
+    + prop("rotationX", 1, 0, 0, 0, "linear")
+    + prop("translationZ", 1, 0, 0, 0, "linear", "dp"),
     near(1, 520)
     + prop("translationZ", 1, 1, 1, 0, "linear", "dp")
     + prop("rotationX", 620, 0, 96, 0, "accelerate_quad")
@@ -233,6 +236,12 @@ each(
     + prop("alpha", 1500, 1, 0, 420, "accelerate_decelerate")
     + prop("scaleX", 900, 0.8, 1, 60, "decelerate_cubic"),
 )
+
+# The thin digits of the horizon: a still digit on each side of their box, and over them the one that flows. The screen itself moves that one, and where the widget is not on the screen
+# (it lies on another page while the hour changes) it never begins. So after a second a still digit takes its place, seen or not.
+REST = 1000
+sides("rest", prop("alpha", 1, 0, 1, REST, "linear"), stay("alpha", 0))
+each("pass", stay("alpha", 1) + prop("alpha", 1, 1, 0, REST, "linear"))
 
 # ---- Weather icons: a warm layer (sun, moon, drops) and a cool one (clouds). Both are white here; the theme gives them their colours. ----
 W = "#FFFFFFFF"
@@ -1134,8 +1143,16 @@ def once(i, way, x=""):
     return f'<FrameLayout android:id="@+id/{i}" {WRAP} android:clipChildren="false"><ImageView android:id="@+id/{i}0" {FULL} android:scaleType="fitXY" {MUTE} {side(way,"")}{x}/></FrameLayout>\n'
 
 
+# A thin digit: the still one of each side and the one that flows, each with its shade and the stroke of the pen.
 def num(i):
-    return f'<FrameLayout android:id="@+id/{i}" {WRAP}><FrameLayout android:id="@+id/{i}s" {FULL} android:duplicateParentState="true" android:translationX="1.1dp" android:translationY="1.7dp" /><FrameLayout android:id="@+id/{i}k" {FULL} android:duplicateParentState="true" /></FrameLayout>\n'
+    pair = (
+        lambda k: f'<FrameLayout android:id="@+id/{i}{k}s" {FULL} android:duplicateParentState="true" android:translationX="1.1dp" android:translationY="1.7dp" /><FrameLayout android:id="@+id/{i}{k}k" {FULL} android:duplicateParentState="true" />'
+    )
+    return (
+        f'<FrameLayout android:id="@+id/{i}" {WRAP}>'
+        + "".join(f'<FrameLayout {FULL} {side("rest",k)}>{pair(k)}</FrameLayout>' for k in "ab")
+        + f'<FrameLayout {FULL} {side("pass","")}>{pair("")}</FrameLayout></FrameLayout>\n'
+    )
 
 
 def bar(i, d):
@@ -1360,8 +1377,8 @@ open("app/src/main/java/app/softclock/Ids.kt", "w").write(
     val MOVE = {row('c',9)}
     val PRICE = {row('q',13)}
     val FLAPS = {row('p',7)}
-    /** The thin digits: the box, its shade and the stroke of the pen. */
-    val THIN = arrayOf({', '.join(ids(i,i+'s',i+'k') for i in ('h1','h2','m1','m2'))})
+    /** The thin digits: the box; the shade and the stroke of the one that flows, then of the still ones of both sides. */
+    val THIN = arrayOf({', '.join(ids(i,*(i+k+x for k in ('','a','b') for x in 'sk')) for i in ('h1','h2','m1','m2'))})
     val PAGES = {ids(*(f's{i}' for i in range(9)))}
     /** The weather all over a widget, each layer with what moves in it. */
     val AIR = mapOf({', '.join(f'"{k}" to {ids("a_"+k,"a_"+k+"0")}' for k in AIR)})

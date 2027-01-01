@@ -202,8 +202,10 @@ class HorizonFace(ctx: Context, s: Store, w: Float, h: Float, now: Long, shown: 
         )
         hide(R.id.hours, hoursH == 0f)
         for (k in Ids.THIN) {
-            ink(k[1], m.dark.alpha(if (m.pale) 60 else 120))
-            ink(k[2], m.ink)
+            for (i in 1..5 step 2) {
+                ink(k[i], m.dark.alpha(if (m.pale) 60 else 120))
+                ink(k[i + 1], m.ink)
+            }
         }
         // The sun and the moon of the icons: the picture has its own.
         for (i in 0..3) hide(Sky.warm[i])

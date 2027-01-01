@@ -63,13 +63,14 @@ class Host(whole: RemoteViews, private val w: Int, private val h: Int) {
     private fun exactly(d: Int) =
         View.MeasureSpec.makeMeasureSpec((d * u).toInt(), View.MeasureSpec.EXACTLY)
 
-    fun send(up: RemoteViews) {
+    /** `seen`: the widget lies on the page of the home screen that is shown now. */
+    fun send(up: RemoteViews, seen: Boolean = true) {
         single(up)
         merge.invoke(kept, up)
         RemoteViews(kept).reapply(room, view)
         view.measure(exactly(w), exactly(h))
         view.layout(0, 0, (w * u).toInt(), (h * u).toInt())
-        draw()
+        if (seen) draw()
     }
 
     /** Lets time go by. The test clock draws one frame for each step. */

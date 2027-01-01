@@ -113,6 +113,97 @@ abstract class TurnTest(private val k: Look) : Base() {
     }
 
     /**
+     * Three nights in a row, in every size: when the new day has come, its date lies on the widget
+     * as on one that was drawn anew. (In 1.3.1 the leaf of the calendar stayed edge-on.)
+     */
+    @Test
+    fun nights() {
+        for ((n, z) in sizes) {
+            val (x, y) = z
+            var t =
+                java.util.Calendar.getInstance()
+                    .apply {
+                        timeInMillis = now
+                        set(java.util.Calendar.HOUR_OF_DAY, 23)
+                        set(java.util.Calendar.MINUTE, 59)
+                        set(java.util.Calendar.SECOND, 0)
+                    }
+                    .timeInMillis
+            val shown = JSONObject()
+            val a = Host(face(k, x, y, t, shown).whole(), x, y)
+            repeat(3) {
+                t += 60000
+                face(k, x, y, t, shown).minute()?.let(a::send)
+                a.pass(2600, 50)
+                assertEquals("$k $n rests", emptySet<String>(), a.moving)
+                a.send(face(k, x, y, t + 5000, shown).news())
+                a.pass(2600, 50)
+                flat(a.view, "$k $n night ${it + 1}")
+                val b = Host(face(k, x, y, t + 5000).whole(), x, y)
+                for (h in listOf(a, b)) {
+                    h.calm()
+                    hands(h.view, t + 5000)
+                }
+                same("$name-$n-night-$it", picture(a.view, x, y), picture(b.view, x, y))
+                b.close()
+                t += 86340000
+                a.send(face(k, x, y, t, shown).news())
+                a.pass(2600, 100)
+            }
+            a.close()
+        }
+    }
+
+    /**
+     * The widget lies on another page of the home screen while the hour changes, and is looked at
+     * only later: then it shows the same as one that was drawn anew. (In 1.3.1 the thin digits
+     * stayed as they were: 11:53 at 12:03.)
+     */
+    @Test
+    fun unseen() {
+        val (x, y) = 400 to 430
+        for (h in listOf(8, 9, 12, 19, 23)) {
+            var t =
+                java.util.Calendar.getInstance()
+                    .apply {
+                        timeInMillis = now
+                        set(java.util.Calendar.HOUR_OF_DAY, h)
+                        set(java.util.Calendar.MINUTE, 58)
+                        set(java.util.Calendar.SECOND, 0)
+                    }
+                    .timeInMillis
+            val shown = JSONObject()
+            val a = Host(face(k, x, y, t, shown).whole(), x, y)
+            a.draw()
+            for (i in 1..4) {
+                t += 60000
+                face(k, x, y, t, shown).minute()?.let { a.send(it, false) }
+                a.pass(1500, 50)
+                a.send(face(k, x, y, t + 5000, shown).news(), false)
+                a.pass(1500, 50)
+                if (i < 2) continue
+                val b = Host(face(k, x, y, t + 5000).whole(), x, y)
+                for (z in listOf(a, b)) {
+                    z.calm()
+                    hands(z.view, t + 5000)
+                }
+                same("$name-unseen-$h-$i", picture(a.view, x, y), picture(b.view, x, y))
+                b.close()
+            }
+            a.close()
+        }
+    }
+
+    /** All that can be seen lies flat: nothing stands on its edge or stayed turned. */
+    private fun flat(v: View, what: String) {
+        if (v.visibility != View.VISIBLE || v.alpha < 0.01f) return
+        val id = if (v.id > 0) v.resources.getResourceEntryName(v.id) else "$v"
+        assertEquals("$what: $id", 0f, v.rotationX, 0.01f)
+        assertEquals("$what: $id", 0f, v.rotationY, 0.01f)
+        if (v is ViewGroup) for (i in 0 until v.childCount) flat(v.getChildAt(i), what)
+    }
+
+    /**
      * In every size: colder, warmer, other weather, another place, a dearer and a cheaper coin, and
      * back again.
      */

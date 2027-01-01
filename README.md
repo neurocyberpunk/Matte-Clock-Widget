@@ -8,7 +8,7 @@ Home screen widgets for Android: a clock, living weather and the price of a cryp
 
 ## Install
 
-1. Download [matte-clock-1.3.1.apk](download/matte-clock-1.3.1.apk?raw=true).
+1. Download [matte-clock-1.3.2.apk](download/matte-clock-1.3.2.apk?raw=true).
 2. Open it on the phone. Android asks once whether your browser may install apps: allow it.
 3. Open Matte Clock and press **+ Add** under a design, or hold a finger on the home screen → Widgets → Matte Clock.
 
