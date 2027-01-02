@@ -6,8 +6,14 @@
     <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- For a second, when the person adds a widget from the app. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <!-- To offer the apps of the phone that a touch on a widget can open. -->
-    <queries><intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent></queries>
+    <queries>
+        <intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent>
+        <!-- And to know which home screen a widget is on. -->
+        <intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.HOME" /></intent>
+    </queries>
     <application android:label="@string/app" android:icon="@drawable/icon" android:theme="@style/App" android:allowBackup="false" android:supportsRtl="true" android:localeConfig="@xml/locales">
         <activity android:name=".MainActivity" android:exported="true" android:screenOrientation="portrait" android:launchMode="singleTask" android:configChanges="locale|layoutDirection">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
@@ -45,5 +51,8 @@
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/horizon_info" />
         </receiver>
         <service android:name=".FeedJob" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
+        <!-- Has the home screen ask whether to add a widget, and hears that it did. -->
+        <service android:name=".AskService" android:exported="false" android:foregroundServiceType="shortService" />
+        <receiver android:name=".TakenReceiver" android:exported="false" />
     </application>
 </manifest>

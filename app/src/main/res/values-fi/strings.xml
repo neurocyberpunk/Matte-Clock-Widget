@@ -21,7 +21,6 @@
     <string name="why">Valitse asetuksissa ”%s”, niin widget vaihtaa kaupunkia matkustaessasi. Sijainti pyöristetään noin kilometriin, ja sitä käytetään vain säähän (Open-Meteo) ja kaupungin nimeen.</string>
     <string name="open">Avaa</string>
     <string name="later">Ei nyt</string>
-    <string name="hold">Paina pitkään aloitusnäytön tyhjää kohtaa ja napauta ”Widgetit”</string>
     <string name="mode">Tumma tai vaalea</string>
     <string name="dial">Kellotaulu</string>
     <string name="pages">Lehdet</string>
@@ -64,4 +63,11 @@
     <string name="type">Kaupungin nimi</string>
     <string name="offline">Ei internetyhteyttä</string>
     <string name="live">Sääanimaatio</string>
+    <string name="remove">Poista</string>
+    <string name="gone">Jos haluat poistaa widgetin aloitusnäytöltä, paina sitä siellä pitkään ja vedä se kohtaan ”Poista”. Jos sitä ei enää ole, poista sen asetukset täältä.</string>
+    <string name="added">Lisätty aloitusnäytölle. Etkö näe sitä? Pyyhkäise viimeiselle sivulle tai napauta tästä</string>
+    <string name="lost">Aloitusnäyttö ei säilyttänyt widgetiä. Lisää se uudelleen</string>
+    <string name="missed">Eikö widget ilmestynyt? Napauta tästä</string>
+    <string name="byhand">Aloitusnäyttö ei lisännyt widgetiä itse. Lisää se käsin: paina pitkään aloitusnäytön tyhjää kohtaa, napauta ”Widgetit”, etsi tämä sovellus luettelosta ja vedä widget näytölle.</string>
+    <string name="screen">Aloitusnäyttö</string>
 </resources>

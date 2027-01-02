@@ -374,8 +374,38 @@ class Store(private val ctx: Context, val widget: Int = 0) {
     fun shown(id: Int, j: JSONObject) = p.edit().putString("w$id", j.toString()).apply()
 
     /** The widget is gone. */
-    fun forget(id: Int) =
-        p.edit().remove("w$id").remove("token$id").remove("span$id").remove("city$id").apply()
+    fun forget(id: Int) {
+        p.edit()
+            .remove("w$id")
+            .remove("token$id")
+            .remove("span$id")
+            .remove("city$id")
+            .remove("home$id")
+            .remove("size$id")
+            .apply()
+        dropped -= id
+    }
+
+    /** The app whose home screen the widget is on; null: an older version did not note it. */
+    fun home(id: Int): String? = p.getString("home$id", null)
+
+    fun home(id: Int, pack: String) = p.edit().putString("home$id", pack).apply()
+
+    /** The size in dp that the home screen told as it took the widget. */
+    fun size(id: Int): Pair<Int, Int>? =
+        p.getString("size$id", null)?.split('x')?.map { it.toInt() }?.let { (w, h) -> w to h }
+
+    fun size(id: Int, w: Int, h: Int) = p.edit().putString("size$id", "${w}x$h").apply()
+
+    /**
+     * The phone may go on counting a widget that is nowhere to be seen. These the person took off
+     * the list of the app.
+     */
+    var dropped: Set<Int>
+        get() = p.getStringSet("dropped", null).orEmpty().mapNotNull { it.toIntOrNull() }.toSet()
+        set(v) {
+            if (v != dropped) p.edit().putStringSet("dropped", v.map { "$it" }.toSet()).apply()
+        }
 
     val mood
         get() = theme.let { if (pale) it.light else it.dark }

@@ -21,7 +21,6 @@
     <string name="why">Damit das Widget unterwegs selbst die Stadt wechselt, wähle in den Einstellungen „%s“. Der Standort wird auf etwa einen Kilometer gerundet und nur für das Wetter (Open-Meteo) und den Namen der Stadt verwendet.</string>
     <string name="open">Öffnen</string>
     <string name="later">Nicht jetzt</string>
-    <string name="hold">Halte eine freie Stelle auf dem Startbildschirm gedrückt und tippe dann auf „Widgets“</string>
     <string name="mode">Dunkel oder hell</string>
     <string name="dial">Zifferblatt</string>
     <string name="pages">Klappuhr</string>
@@ -64,4 +63,11 @@
     <string name="type">Name der Stadt</string>
     <string name="offline">Keine Internetverbindung</string>
     <string name="live">Wetteranimation</string>
+    <string name="remove">Entfernen</string>
+    <string name="gone">Um ein Widget vom Startbildschirm zu entfernen, halte es dort gedrückt und ziehe es auf „Entfernen“. Ist es schon weg, entferne hier seine Einstellungen.</string>
+    <string name="added">Zum Startbildschirm hinzugefügt. Nicht zu sehen? Wische bis zur letzten Seite oder tippe hier</string>
+    <string name="lost">Der Startbildschirm hat das Widget nicht behalten. Füge es noch einmal hinzu</string>
+    <string name="missed">Widget nicht erschienen? Tippe hier</string>
+    <string name="byhand">Der Startbildschirm hat das Widget nicht selbst hinzugefügt. Platziere es von Hand: Halte eine freie Stelle auf dem Startbildschirm gedrückt, tippe auf „Widgets“, suche diese App in der Liste und ziehe das Widget auf den Bildschirm.</string>
+    <string name="screen">Startbildschirm</string>
 </resources>

@@ -363,6 +363,7 @@ object Feed {
 class FeedJob : JobService() {
     override fun onStartJob(p: JobParameters): Boolean {
         thread {
+            Widgets.beat(this) // Should the chain of the minutes be broken, it goes on from here.
             Feed.load(this) { Widgets.fresh(this) }
             Widgets.fresh(this)
             jobFinished(p, false)

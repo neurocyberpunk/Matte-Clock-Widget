@@ -21,7 +21,6 @@
     <string name="why">Vælg “%s” i indstillingerne, så skifter widgetten by, når du rejser. Placeringen afrundes til cirka en kilometer og bruges kun til vejret (Open-Meteo) og byens navn.</string>
     <string name="open">Åbn</string>
     <string name="later">Ikke nu</string>
-    <string name="hold">Hold fingeren på et tomt sted på startskærmen, og tryk på “Widgets”</string>
     <string name="mode">Mørkt eller lyst</string>
     <string name="dial">Urskive</string>
     <string name="pages">Blade</string>
@@ -64,4 +63,11 @@
     <string name="type">Byens navn</string>
     <string name="offline">Ingen internetforbindelse</string>
     <string name="live">Vejranimation</string>
+    <string name="remove">Fjern</string>
+    <string name="gone">Hvis du vil fjerne en widget fra startskærmen, skal du holde fingeren på den der og trække den til “Fjern”. Er den allerede væk, kan du fjerne dens indstillinger her.</string>
+    <string name="added">Føjet til startskærmen. Kan du ikke se den? Stryg til den sidste side, eller tryk her</string>
+    <string name="lost">Startskærmen beholdt ikke widgetten. Tilføj den igen</string>
+    <string name="missed">Dukkede widgetten ikke op? Tryk her</string>
+    <string name="byhand">Startskærmen tilføjede ikke selv widgetten. Anbring den i hånden: hold fingeren på et tomt sted på startskærmen, tryk på “Widgets”, find denne app på listen, og træk widgetten hen på skærmen.</string>
+    <string name="screen">Startskærm</string>
 </resources>

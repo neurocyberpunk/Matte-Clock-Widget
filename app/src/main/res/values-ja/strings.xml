@@ -21,7 +21,6 @@
     <string name="why">移動に合わせてウィジェットの都市を自動で切り替えるには、設定で「%s」を選んでください。位置は約1 kmに丸められ、天気（Open-Meteo）と都市名にのみ使われます。</string>
     <string name="open">開く</string>
     <string name="later">後で</string>
-    <string name="hold">ホーム画面の空いている場所を長押しして「ウィジェット」をタップしてください</string>
     <string name="mode">ダークまたはライト</string>
     <string name="dial">文字盤</string>
     <string name="pages">フリップ</string>
@@ -64,4 +63,11 @@
     <string name="type">都市名</string>
     <string name="offline">インターネットに接続していません</string>
     <string name="live">天気のアニメーション</string>
+    <string name="remove">削除</string>
+    <string name="gone">ホーム画面からウィジェットを外すには、ホーム画面で長押しして「削除」までドラッグしてください。すでにない場合は、ここで設定を削除できます。</string>
+    <string name="added">ホーム画面に追加しました。見当たらないときは、最後のページまでスワイプするか、ここをタップしてください</string>
+    <string name="lost">ホーム画面にウィジェットが残りませんでした。もう一度追加してください</string>
+    <string name="missed">ウィジェットが表示されないときは、ここをタップしてください</string>
+    <string name="byhand">ホーム画面がウィジェットを追加しませんでした。手動で配置してください。ホーム画面の空いている場所を長押しし、「ウィジェット」をタップして、一覧からこのアプリを探し、ウィジェットを画面にドラッグします。</string>
+    <string name="screen">ホーム画面</string>
 </resources>

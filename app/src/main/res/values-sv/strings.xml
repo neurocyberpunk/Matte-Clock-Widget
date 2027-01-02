@@ -21,7 +21,6 @@
     <string name="why">Välj ”%s” i inställningarna så byter widgeten stad när du reser. Platsen avrundas till ungefär en kilometer och används bara för vädret (Open-Meteo) och stadens namn.</string>
     <string name="open">Öppna</string>
     <string name="later">Inte nu</string>
-    <string name="hold">Håll fingret på en tom yta på startskärmen och tryck på ”Widgetar”</string>
     <string name="mode">Mörkt eller ljust</string>
     <string name="dial">Urtavla</string>
     <string name="pages">Blad</string>
@@ -64,4 +63,11 @@
     <string name="type">Stadens namn</string>
     <string name="offline">Ingen internetanslutning</string>
     <string name="live">Väderanimation</string>
+    <string name="remove">Ta bort</string>
+    <string name="gone">Om du vill ta bort en widget från startskärmen håller du fingret på den där och drar den till ”Ta bort”. Om den redan är borta tar du bort dess inställningar här.</string>
+    <string name="added">Tillagd på startskärmen. Ser du den inte? Svep till sista sidan eller tryck här</string>
+    <string name="lost">Startskärmen behöll inte widgeten. Lägg till den igen</string>
+    <string name="missed">Syns inte widgeten? Tryck här</string>
+    <string name="byhand">Startskärmen lade inte till widgeten själv. Placera den för hand: håll fingret på en tom yta på startskärmen, tryck på ”Widgetar”, leta upp den här appen i listan och dra widgeten till skärmen.</string>
+    <string name="screen">Startskärm</string>
 </resources>

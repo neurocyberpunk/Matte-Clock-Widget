@@ -21,7 +21,6 @@
     <string name="why">כדי שהווידג׳ט יחליף עיר כשאתם בדרך, בחרו בהגדרות באפשרות „%s”. המיקום מעוגל לכקילומטר אחד ומשמש רק למזג האוויר (Open-Meteo) ולשם העיר.</string>
     <string name="open">פתיחה</string>
     <string name="later">לא עכשיו</string>
-    <string name="hold">לחצו לחיצה ארוכה על מקום ריק במסך הבית ואז הקישו על „ווידג׳טים”</string>
     <string name="mode">כהה או בהיר</string>
     <string name="dial">לוח שעון</string>
     <string name="pages">דפים</string>
@@ -64,4 +63,11 @@
     <string name="type">שם העיר</string>
     <string name="offline">אין חיבור לאינטרנט</string>
     <string name="live">הנפשת מזג האוויר</string>
+    <string name="remove">הסרה</string>
+    <string name="gone">כדי להסיר ווידג׳ט ממסך הבית, לחצו עליו שם לחיצה ארוכה וגררו אותו אל „הסרה”. אם הוא כבר לא שם, הסירו כאן את ההגדרות שלו.</string>
+    <string name="added">נוסף למסך הבית. לא רואים אותו? החליקו עד לעמוד האחרון או הקישו כאן</string>
+    <string name="lost">מסך הבית לא שמר את הווידג׳ט. הוסיפו אותו שוב</string>
+    <string name="missed">הווידג׳ט לא הופיע? הקישו כאן</string>
+    <string name="byhand">מסך הבית לא הוסיף את הווידג׳ט בעצמו. הציבו אותו ידנית: לחצו לחיצה ארוכה על מקום ריק במסך הבית, הקישו על „ווידג׳טים”, מצאו את האפליקציה הזו ברשימה וגררו את הווידג׳ט אל המסך.</string>
+    <string name="screen">מסך הבית</string>
 </resources>

@@ -41,6 +41,7 @@ class MainActivity : Activity() {
     private lateinit var coins: LinearLayout
     private lateinit var placed: LinearLayout
     private lateinit var rows: LinearLayout
+    private lateinit var tip: TextView
     private val cards = mutableListOf<TapCard>()
     private val discs = mutableListOf<CoinDisc>()
     private val previews = mutableListOf<Preview>()
@@ -312,15 +313,13 @@ class MainActivity : Activity() {
         page.addView(placed, MATCH_PARENT, WRAP_CONTENT)
         title(R.string.placed, to = placed)
         rows = col().apply { setPadding(0, dp(5), 0, dp(5)) }
-        val tip =
+        tip =
             text(13, false).apply {
-                text = say[R.string.own]
                 maxLines = 6
                 setLineSpacing(0f, 1.2f)
                 setPadding(dp(24), dp(2), dp(24), dp(2))
             }
-        dress += { m ->
-            tip.setTextColor(m.soft)
+        dress += {
             list()
             tapped()
         }
@@ -765,13 +764,56 @@ class MainActivity : Activity() {
     }
 
     // ---- The widgets on the home screen ----
+    private var listed: Map<Int, Look>? = null
+
+    /**
+     * While the app is open a widget may come or go: the home screen removes one only some seconds
+     * after the person did, when it can no longer be undone.
+     */
+    private val count =
+        object : Runnable {
+            override fun run() {
+                hand.removeCallbacks(this)
+                if (!open || isDestroyed) return
+                if (Widgets.listed(this@MainActivity) != listed) list()
+                hand.postDelayed(this, 1500)
+            }
+        }
+    private val look: () -> Unit = { hand.post(count) }
+    private var open = false
+
+    override fun onStart() {
+        super.onStart()
+        open = true
+        Widgets.watcher = look
+        hand.postDelayed(count, 1500)
+    }
+
+    override fun onStop() {
+        super.onStop()
+        open = false
+        if (Widgets.watcher === look) Widgets.watcher = null
+        hand.removeCallbacks(count)
+    }
+
     /**
      * Each with its coin, the time of its chart, and its city if it has one of its own. A touch
      * opens the settings of that one.
      */
     private fun list() {
-        val all = Widgets.all(this)
-        placed.visibility = if (all.isEmpty()) View.GONE else View.VISIBLE
+        val all = Widgets.listed(this)
+        listed = all
+        val word = Ask.news(this)
+        val own = word == R.string.own
+        tip.text = say[word]
+        tip.setTextColor(store.mood.run { if (own) soft else mark })
+        if (own) {
+            tip.setOnClickListener(null)
+            tip.isClickable = false
+            tip.isFocusable = false
+        } else act(tip) { Ask.guide(this, Ask.wish?.look ?: Look.DIAL) }
+        placed.visibility = if (all.isEmpty() && own) View.GONE else View.VISIBLE
+        (rows.parent as View).visibility = if (all.isEmpty()) View.GONE else View.VISIBLE
         rows.removeAllViews()
         val m = store.mood
         val disc = ListRow.disc(m, u)
@@ -791,7 +833,7 @@ class MainActivity : Activity() {
                         ListRow.MORE,
                     )
                     act(this) {
-                        CoinSheet.of(this@MainActivity, id) {
+                        CoinSheet.of(this@MainActivity, id, say[look.title]) {
                                 if (!isDestroyed) {
                                     list()
                                     numbers(false)
@@ -915,23 +957,17 @@ class MainActivity : Activity() {
         if (Feed.may(this)) load()
     }
 
+    /** When the button may be touched again: twice would be one time too many. */
+    private var ready = 0L
+
     /** The home screen asks whether to add the widget, and shows it there as it looks now. */
     private fun pin(k: Look) {
-        val m = getSystemService(AppWidgetManager::class.java)
-        val look = Bundle()
-        previews
-            .firstOrNull { it.look == k }
-            ?.photo()
-            ?.let { b ->
-                look.putParcelable(
-                    AppWidgetManager.EXTRA_APPWIDGET_PREVIEW,
-                    RemoteViews(packageName, R.layout.sample).apply {
-                        setImageViewBitmap(R.id.plate, b)
-                    },
-                )
-            }
-        if (!m.requestPinAppWidget(ComponentName(this, k.widget), look, null))
-            Toast.makeText(this, say[R.string.hold], Toast.LENGTH_LONG).show()
+        if (!getSystemService(AppWidgetManager::class.java).isRequestPinAppWidgetSupported)
+            return Ask.guide(this, k)
+        val now = SystemClock.elapsedRealtime()
+        if (now < ready) return
+        ready = now + 1000
+        Ask.go(this, k, previews.firstOrNull { it.look == k }?.photo())
     }
 
     private val again =

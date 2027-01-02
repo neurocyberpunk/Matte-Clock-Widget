@@ -7,7 +7,9 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.os.Bundle
 import android.os.PowerManager
+import android.os.SystemClock
 import kotlin.concurrent.thread
 import org.json.JSONObject
 
@@ -53,10 +55,14 @@ abstract class SoftWidget : AppWidgetProvider() {
         val id = i.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, 0)
         when (i.action) {
             Widgets.TICK -> Widgets.tick(ctx)
-            AppWidgetManager.ACTION_APPWIDGET_OPTIONS_CHANGED -> Widgets.draw(ctx, id)
+            AppWidgetManager.ACTION_APPWIDGET_OPTIONS_CHANGED -> {
+                Widgets.back(ctx, id) // It has a size, so it is there.
+                Widgets.draw(ctx, id)
+            }
             AppWidgetManager.ACTION_APPWIDGET_DELETED -> {
-                Store(ctx).forget(id)
+                Widgets.gone(ctx, id)
                 Widgets.rest(ctx)
+                Widgets.watcher?.invoke()
             }
             AppWidgetManager.ACTION_APPWIDGET_UPDATE -> {
                 Widgets.beat(ctx)
@@ -64,6 +70,7 @@ abstract class SoftWidget : AppWidgetProvider() {
                     Widgets.draw(ctx, it)
                 }
                 Widgets.run(ctx)
+                Widgets.watcher?.invoke()
             }
             AppWidgetManager.ACTION_APPWIDGET_ENABLED,
             AppWidgetManager.ACTION_APPWIDGET_DISABLED -> Widgets.rest(ctx)
@@ -80,6 +87,9 @@ abstract class SoftWidget : AppWidgetProvider() {
 object Widgets {
     const val TICK = "app.softclock.TICK"
 
+    /** The open app wants to know at once when a widget came or went. */
+    @Volatile var watcher: (() -> Unit)? = null
+
     private fun manager(ctx: Context) = AppWidgetManager.getInstance(ctx)
 
     fun all(ctx: Context): Map<Int, Look> =
@@ -88,6 +98,65 @@ object Widgets {
                 manager(ctx).getAppWidgetIds(ComponentName(ctx, k.widget)).map { it to k }
             }
             .toMap()
+
+    /**
+     * Those that the app lists. The phone counts the widgets of every home screen that is
+     * installed, also if the person uses another one now.
+     */
+    fun listed(ctx: Context): Map<Int, Look> {
+        val s = Store(ctx)
+        val dropped = s.dropped
+        val home = home(ctx)
+        return all(ctx).filterKeys {
+            it !in dropped && (home == null || (s.home(it) ?: home) == home)
+        }
+    }
+
+    /** The home screen in use; null: the phone asks each time. */
+    fun home(ctx: Context): String? =
+        ctx.packageManager
+            .resolveActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME), 0)
+            ?.activityInfo
+            ?.packageName
+            ?.takeIf { it != "android" }
+
+    /** Notes where the widget is, if it is a new one. */
+    private fun greet(ctx: Context, id: Int) {
+        val s = Store(ctx)
+        if (!s.shown(id).has("look")) home(ctx)?.let { s.home(id, it) }
+    }
+
+    /**
+     * Only the home screen can remove a widget. But the phone may still count one that is gone from
+     * there: the person takes it off the list of the app, with all its settings.
+     */
+    fun drop(ctx: Context, id: Int) {
+        val s = Store(ctx)
+        s.forget(id)
+        s.dropped += id
+        watcher?.invoke()
+    }
+
+    /** The one that went last, and when. */
+    @Volatile var left = 0 to 0L
+
+    /** Waits for a drawing that is under way, or that would note the widget once more. */
+    @Synchronized
+    fun gone(ctx: Context, id: Int) {
+        Store(ctx).forget(id)
+        left = id to SystemClock.elapsedRealtime()
+    }
+
+    /** The largest number that a widget had so far: a new one always gets a larger one. */
+    fun newest(ctx: Context) = maxOf(all(ctx).keys.maxOrNull() ?: 0, left.first)
+
+    /** It was on the home screen after all. */
+    fun back(ctx: Context, id: Int) {
+        val s = Store(ctx)
+        if (id !in s.dropped) return
+        s.dropped -= id
+        watcher?.invoke()
+    }
 
     private fun ticker(ctx: Context) =
         PendingIntent.getBroadcast(
@@ -165,15 +234,34 @@ object Widgets {
             FeedJob.now(ctx)
     }
 
+    private fun size(o: Bundle): Pair<Int, Int>? {
+        val w = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH)
+        val h = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT)
+        return if (w > 0 && h > 0) w to h else null
+    }
+
+    /**
+     * Some home screens tell the size of a new widget only as they take it, and the phone learns it
+     * when they start the next time.
+     */
+    fun sized(ctx: Context, id: Int, o: Bundle) {
+        val (w, h) = size(o) ?: return
+        Store(ctx).size(id, w, h)
+        if (size(manager(ctx).getAppWidgetOptions(id)) == null) draw(ctx, id)
+    }
+
     @Synchronized
     fun draw(ctx: Context, id: Int) {
         val look = all(ctx)[id] ?: return
+        greet(ctx, id)
         val m = manager(ctx)
-        val o = m.getAppWidgetOptions(id)
         val c = ctx.spoken
-        val w = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH).takeIf { it > 0 } ?: 360
-        val h = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT).takeIf { it > 0 } ?: 200
         val s = Store(ctx, id)
+        // The dial is made for a square place, the others for a flat one.
+        val (w, h) =
+            size(m.getAppWidgetOptions(id))
+                ?: s.size(id)
+                ?: (360 to if (look == Look.DIAL) 360 else 200)
         val shown = s.shown(id).put("look", Face.looks(s))
         m.updateAppWidget(
             id,

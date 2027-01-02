@@ -21,7 +21,6 @@
     <string name="why">Ahhoz, hogy a modul utazás közben magától várost váltson, válaszd a beállításokban ezt: „%s”. A helyadatot körülbelül egy kilométerre kerekítjük, és csak az időjáráshoz (Open-Meteo) és a város nevéhez használjuk.</string>
     <string name="open">Megnyitás</string>
     <string name="later">Most nem</string>
-    <string name="hold">Tartsd nyomva a kezdőképernyő egy üres részét, majd koppints a „Modulok” elemre</string>
     <string name="mode">Sötét vagy világos megjelenés</string>
     <string name="dial">Számlap</string>
     <string name="pages">Lapok</string>
@@ -64,4 +63,11 @@
     <string name="type">Város neve</string>
     <string name="offline">Nincs internetkapcsolat</string>
     <string name="live">Időjárás-animáció</string>
+    <string name="remove">Eltávolítás</string>
+    <string name="gone">Ha le szeretnél venni egy modult a kezdőképernyőről, tartsd ott nyomva, és húzd a „Törlés” elemre. Ha már nincs ott, itt távolítsd el a beállításait.</string>
+    <string name="added">Hozzáadva a kezdőképernyőhöz. Nem látod? Lapozz az utolsó oldalra, vagy koppints ide</string>
+    <string name="lost">A kezdőképernyő nem őrizte meg a modult. Add hozzá újra</string>
+    <string name="missed">Nem jelent meg a modul? Koppints ide</string>
+    <string name="byhand">A kezdőképernyő nem adta hozzá a modult. Helyezd el kézzel: tartsd nyomva a kezdőképernyő egy üres részét, koppints a „Modulok” elemre, keresd meg a listában ezt az alkalmazást, és húzd a modult a képernyőre.</string>
+    <string name="screen">Kezdőképernyő</string>
 </resources>

@@ -20,8 +20,8 @@ android {
         applicationId = "app.softclock"
         minSdk = 33
         targetSdk = 35
-        versionCode = 6
-        versionName = "1.3.2"
+        versionCode = 8
+        versionName = "1.3.4"
     }
     // The same key must sign every later version, or the phone refuses to update the app. It stays
     // out of the repository.

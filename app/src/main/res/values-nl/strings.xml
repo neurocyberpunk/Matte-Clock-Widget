@@ -21,7 +21,6 @@
     <string name="why">Kies ‘%s’ in de instellingen als je wilt dat de widget onderweg zelf van stad wisselt. De locatie wordt afgerond op ongeveer een kilometer en alleen gebruikt voor het weer (Open-Meteo) en de naam van de stad.</string>
     <string name="open">Openen</string>
     <string name="later">Niet nu</string>
-    <string name="hold">Houd een lege plek op het startscherm ingedrukt en tik op ‘Widgets’</string>
     <string name="mode">Donker of licht</string>
     <string name="dial">Wijzerplaat</string>
     <string name="pages">Klapklok</string>
@@ -64,4 +63,11 @@
     <string name="type">Naam van de stad</string>
     <string name="offline">Geen internetverbinding</string>
     <string name="live">Weeranimatie</string>
+    <string name="remove">Verwijderen</string>
+    <string name="gone">Wil je een widget van het startscherm halen, houd hem daar dan ingedrukt en sleep hem naar ‘Verwijderen’. Is hij al weg, verwijder dan hier zijn instellingen.</string>
+    <string name="added">Toegevoegd aan het startscherm. Zie je hem niet? Veeg naar de laatste pagina of tik hier</string>
+    <string name="lost">Het startscherm heeft de widget niet bewaard. Voeg hem nog een keer toe</string>
+    <string name="missed">Widget niet verschenen? Tik hier</string>
+    <string name="byhand">Het startscherm heeft de widget niet zelf toegevoegd. Plaats hem met de hand: houd een lege plek op het startscherm ingedrukt, tik op ‘Widgets’, zoek deze app in de lijst en sleep de widget naar het scherm.</string>
+    <string name="screen">Startscherm</string>
 </resources>

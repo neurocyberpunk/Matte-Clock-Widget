@@ -21,7 +21,6 @@
     <string name="why">To let the widget change the city as you travel, choose “%s” in the settings. Your location is rounded to about a kilometer and used only for the weather (Open-Meteo) and the name of the city.</string>
     <string name="open">Open</string>
     <string name="later">Not now</string>
-    <string name="hold">Touch and hold an empty spot on the home screen, then tap “Widgets”</string>
     <string name="mode">Dark or light</string>
     <string name="dial">Dial</string>
     <string name="pages">Flip</string>
@@ -64,4 +63,11 @@
     <string name="type">City name</string>
     <string name="offline">No internet connection</string>
     <string name="live">Weather animation</string>
+    <string name="remove">Remove</string>
+    <string name="gone">To take a widget off the home screen, touch and hold it there and drag it to “Remove”. If it is already gone, remove its settings here.</string>
+    <string name="added">Added to the home screen. Can’t see it? Swipe to the last page or tap here</string>
+    <string name="lost">The home screen did not keep the widget. Please add it again</string>
+    <string name="missed">Widget didn’t appear? Tap here</string>
+    <string name="byhand">Your home screen did not add the widget itself. Place it by hand: touch and hold an empty spot on the home screen, tap “Widgets”, find this app in the list and drag the widget to the screen.</string>
+    <string name="screen">Home screen</string>
 </resources>

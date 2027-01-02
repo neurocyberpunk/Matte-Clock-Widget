@@ -268,7 +268,7 @@ abstract class ScreenWordsTest(private val part: Int) : Phone() {
                     for (d in
                         listOf(
                             CoinSheet(a.get(), s.mood, s.main, s.main, Span.MONTH) {},
-                            CoinSheet.of(a.get(), id),
+                            CoinSheet.of(a.get(), id, "x"),
                             AppSheet(a.get(), s, Zone.PRICE) {},
                             CitySheet(a.get(), s.mood, Store(ctx, id)) {},
                         )) {

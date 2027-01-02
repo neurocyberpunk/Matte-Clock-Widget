@@ -21,7 +21,6 @@
     <string name="why">Aby widget na cestách sám měnil město, vyberte v nastavení „%s“. Poloha se zaokrouhluje asi na kilometr a slouží jen pro počasí (Open-Meteo) a název města.</string>
     <string name="open">Otevřít</string>
     <string name="later">Teď ne</string>
-    <string name="hold">Podržte prázdné místo na ploše a potom klepněte na „Widgety“</string>
     <string name="mode">Tmavý nebo světlý vzhled</string>
     <string name="dial">Ciferník</string>
     <string name="pages">Stránky</string>
@@ -64,4 +63,11 @@
     <string name="type">Název města</string>
     <string name="offline">Bez připojení k internetu</string>
     <string name="live">Animace počasí</string>
+    <string name="remove">Odebrat</string>
+    <string name="gone">Chcete-li widget odebrat z plochy, podržte ho tam a přetáhněte na „Odstranit“. Pokud už tam není, odeberte zde jeho nastavení.</string>
+    <string name="added">Přidáno na plochu. Nevidíte ho? Přejděte na poslední stránku nebo klepněte sem</string>
+    <string name="lost">Plocha si widget neuložila. Přidejte ho znovu</string>
+    <string name="missed">Widget se neobjevil? Klepněte sem</string>
+    <string name="byhand">Plocha widget sama nepřidala. Umístěte ho ručně: podržte prázdné místo na ploše, klepněte na „Widgety“, najděte v seznamu tuto aplikaci a přetáhněte widget na plochu.</string>
+    <string name="screen">Plocha</string>
 </resources>

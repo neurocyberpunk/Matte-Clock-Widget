@@ -21,7 +21,6 @@
     <string name="why">이동할 때 위젯이 도시를 자동으로 바꾸게 하려면 설정에서 ‘%s’을(를) 선택하세요. 위치는 약 1km 단위로 반올림되며 날씨(Open-Meteo)와 도시 이름에만 사용됩니다.</string>
     <string name="open">열기</string>
     <string name="later">나중에</string>
-    <string name="hold">홈 화면의 빈 곳을 길게 누른 다음 ‘위젯’을 탭하세요</string>
     <string name="mode">어둡게 또는 밝게</string>
     <string name="dial">다이얼</string>
     <string name="pages">플립</string>
@@ -64,4 +63,11 @@
     <string name="type">도시 이름</string>
     <string name="offline">인터넷에 연결되어 있지 않습니다</string>
     <string name="live">날씨 애니메이션</string>
+    <string name="remove">삭제</string>
+    <string name="gone">홈 화면에서 위젯을 없애려면 그곳에서 위젯을 길게 누른 다음 ‘삭제’로 드래그하세요. 이미 없다면 여기에서 설정을 삭제하세요.</string>
+    <string name="added">홈 화면에 추가했습니다. 보이지 않으면 마지막 페이지까지 스와이프하거나 여기를 탭하세요</string>
+    <string name="lost">홈 화면에 위젯이 저장되지 않았습니다. 다시 추가하세요</string>
+    <string name="missed">위젯이 나타나지 않으면 여기를 탭하세요</string>
+    <string name="byhand">홈 화면이 위젯을 추가하지 않았습니다. 직접 추가하세요. 홈 화면의 빈 곳을 길게 누르고 ‘위젯’을 탭한 다음 목록에서 이 앱을 찾아 위젯을 화면으로 드래그하세요.</string>
+    <string name="screen">홈 화면</string>
 </resources>

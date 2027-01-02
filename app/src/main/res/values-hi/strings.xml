@@ -21,7 +21,6 @@
     <string name="why">यात्रा के दौरान विजेट अपने-आप शहर बदले, इसके लिए सेटिंग में “%s” चुनें। जगह को लगभग एक किलोमीटर तक पूर्णांकित किया जाता है और इसका इस्तेमाल सिर्फ़ मौसम (Open-Meteo) और शहर के नाम के लिए होता है।</string>
     <string name="open">खोलें</string>
     <string name="later">अभी नहीं</string>
-    <string name="hold">होम स्क्रीन पर खाली जगह को दबाकर रखें, फिर “विजेट” पर टैप करें</string>
     <string name="mode">गहरा या हल्का</string>
     <string name="dial">डायल</string>
     <string name="pages">पन्ने</string>
@@ -64,4 +63,11 @@
     <string name="type">शहर का नाम</string>
     <string name="offline">इंटरनेट कनेक्शन नहीं है</string>
     <string name="live">मौसम का ऐनिमेशन</string>
+    <string name="remove">हटाएँ</string>
+    <string name="gone">होम स्क्रीन से विजेट हटाने के लिए, उसे वहाँ दबाकर रखें और “हटाएं” पर खींचें। अगर वह वहाँ नहीं है, तो उसकी सेटिंग यहाँ से हटाएँ।</string>
+    <string name="added">होम स्क्रीन पर जोड़ा गया। दिख नहीं रहा? आखिरी पेज तक स्वाइप करें या यहाँ टैप करें</string>
+    <string name="lost">होम स्क्रीन ने विजेट नहीं रखा। उसे फिर से जोड़ें</string>
+    <string name="missed">विजेट नहीं दिखा? यहाँ टैप करें</string>
+    <string name="byhand">होम स्क्रीन ने विजेट अपने आप नहीं जोड़ा। उसे खुद लगाएँ: होम स्क्रीन पर खाली जगह को दबाकर रखें, “विजेट” पर टैप करें, सूची में यह ऐप ढूँढें और विजेट को स्क्रीन पर खींचें।</string>
+    <string name="screen">होम स्क्रीन</string>
 </resources>

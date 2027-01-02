@@ -21,7 +21,6 @@
     <string name="why">Agar widget mengganti kota saat Anda bepergian, pilih “%s” di setelan. Lokasi dibulatkan ke sekitar satu kilometer dan hanya dipakai untuk cuaca (Open-Meteo) dan nama kota.</string>
     <string name="open">Buka</string>
     <string name="later">Nanti saja</string>
-    <string name="hold">Sentuh lama tempat kosong di layar utama, lalu ketuk “Widget”</string>
     <string name="mode">Gelap atau terang</string>
     <string name="dial">Muka Jam</string>
     <string name="pages">Halaman</string>
@@ -64,4 +63,11 @@
     <string name="type">Nama kota</string>
     <string name="offline">Tidak ada koneksi internet</string>
     <string name="live">Animasi cuaca</string>
+    <string name="remove">Hapus</string>
+    <string name="gone">Untuk menghapus widget dari layar utama, sentuh lama widget itu di sana lalu tarik ke “Hapus”. Jika sudah tidak ada, hapus setelannya di sini.</string>
+    <string name="added">Ditambahkan ke layar utama. Tidak terlihat? Geser ke halaman terakhir atau ketuk di sini</string>
+    <string name="lost">Layar utama tidak menyimpan widget. Tambahkan sekali lagi</string>
+    <string name="missed">Widget tidak muncul? Ketuk di sini</string>
+    <string name="byhand">Layar utama tidak menambahkan widget sendiri. Pasang secara manual: sentuh lama tempat kosong di layar utama, ketuk “Widget”, cari aplikasi ini dalam daftar, lalu tarik widget ke layar.</string>
+    <string name="screen">Layar utama</string>
 </resources>

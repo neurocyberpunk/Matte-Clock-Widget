@@ -21,7 +21,6 @@
     <string name="why">Da bi widget sam mijenjao grad dok putujete, odaberite „%s” u postavkama. Lokacija se zaokružuje na oko kilometar i koristi se samo za vrijeme (Open-Meteo) i naziv grada.</string>
     <string name="open">Otvori</string>
     <string name="later">Ne sada</string>
-    <string name="hold">Zadržite prazno mjesto na početnom zaslonu, a zatim dodirnite „Widgeti”</string>
     <string name="mode">Tamni ili svijetli izgled</string>
     <string name="dial">Brojčanik</string>
     <string name="pages">Stranice</string>
@@ -64,4 +63,11 @@
     <string name="type">Naziv grada</string>
     <string name="offline">Nema internetske veze</string>
     <string name="live">Animacija vremena</string>
+    <string name="remove">Ukloni</string>
+    <string name="gone">Da biste uklonili widget s početnog zaslona, zadržite ga ondje i povucite na „Ukloni”. Ako ga više nema, uklonite njegove postavke ovdje.</string>
+    <string name="added">Dodano na početni zaslon. Ne vidite ga? Prijeđite na posljednju stranicu ili dodirnite ovdje</string>
+    <string name="lost">Početni zaslon nije zadržao widget. Dodajte ga ponovno</string>
+    <string name="missed">Widget se nije pojavio? Dodirnite ovdje</string>
+    <string name="byhand">Početni zaslon nije sam dodao widget. Postavite ga ručno: zadržite prazno mjesto na početnom zaslonu, dodirnite „Widgeti”, pronađite ovu aplikaciju na popisu i povucite widget na zaslon.</string>
+    <string name="screen">Početni zaslon</string>
 </resources>

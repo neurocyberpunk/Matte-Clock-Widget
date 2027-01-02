@@ -21,7 +21,6 @@
     <string name="why">想讓小工具在你移動時自動切換城市，請在設定中選擇「%s」。位置會取整到約一公里，只用於天氣 (Open-Meteo) 和城市名稱。</string>
     <string name="open">開啟</string>
     <string name="later">暫時不要</string>
-    <string name="hold">長按主畫面空白處，然後輕觸「小工具」</string>
     <string name="mode">深色或淺色</string>
     <string name="dial">錶面</string>
     <string name="pages">翻頁</string>
@@ -64,4 +63,11 @@
     <string name="type">城市名稱</string>
     <string name="offline">沒有網路連線</string>
     <string name="live">天氣動畫</string>
+    <string name="remove">移除</string>
+    <string name="gone">要從主畫面移除小工具，請在主畫面上長按它並拖曳到「移除」。如果它已經不在那裡，請在此移除它的設定。</string>
+    <string name="added">已新增至主畫面。沒看到嗎？請滑動到最後一頁，或輕觸這裡</string>
+    <string name="lost">主畫面沒有保留該小工具，請再新增一次</string>
+    <string name="missed">小工具沒有出現嗎？輕觸這裡</string>
+    <string name="byhand">主畫面沒有自動新增小工具，請手動放置：長按主畫面空白處，輕觸「小工具」，在清單中找到本應用程式，然後將小工具拖曳到畫面上。</string>
+    <string name="screen">主畫面</string>
 </resources>

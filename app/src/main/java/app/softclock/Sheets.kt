@@ -49,6 +49,7 @@ open class Sheet(
         }
     /** What scrolls: it keeps free of the bar at the foot of the screen. */
     protected var foot: ViewGroup? = null
+    private val head: TextView
 
     init {
         val root =
@@ -68,12 +69,12 @@ open class Sheet(
             body.addView(
                 label(over, 13f, m.soft, false).apply { setPadding(dp(30), dp(22), dp(30), 0) }
             )
-        body.addView(
+        head =
             label(title, 20f, m.ink, true).apply {
                 setPadding(dp(30), dp(if (over == null) 24 else 4), dp(30), dp(8))
                 isAccessibilityHeading = true
             }
-        )
+        body.addView(head)
         root.setOnApplyWindowInsetsListener { _, i ->
             val bars =
                 i.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
@@ -104,6 +105,34 @@ open class Sheet(
                         WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
                 }
         }
+    }
+
+    /** A word at the other end of the title's line, which does something. */
+    fun beside(words: String, go: () -> Unit) {
+        val back = context.resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL
+        fun TextView.room(start: Int, top: Int, end: Int, foot: Int) =
+            if (back) setPadding(end, top, start, foot) else setPadding(start, top, end, foot)
+        val at = body.indexOfChild(head)
+        body.removeView(head)
+        head.room(dp(30), head.paddingTop, 0, head.paddingBottom)
+        body.addView(
+            LinearLayout(context).apply {
+                // Both words stand on one line.
+                addView(head, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+                addView(
+                    label(words, 15f, m.mark, true).apply {
+                        room(dp(16), head.paddingTop + dp(4), dp(30), dp(12))
+                        foreground = ripple()
+                        isClickable = true
+                        isFocusable = true
+                        setOnClickListener { go() }
+                    },
+                    LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT),
+                )
+            },
+            at,
+            LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT),
+        )
     }
 
     override fun onStart() {

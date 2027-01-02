@@ -21,7 +21,6 @@
     <string name="why">Aby miniaplikácia na cestách sama menila mesto, vyberte v nastaveniach „%s“. Poloha sa zaokrúhľuje asi na kilometer a slúži iba na počasie (Open-Meteo) a názov mesta.</string>
     <string name="open">Otvoriť</string>
     <string name="later">Teraz nie</string>
-    <string name="hold">Podržte prázdne miesto na ploche a potom klepnite na „Miniaplikácie“</string>
     <string name="mode">Tmavý alebo svetlý vzhľad</string>
     <string name="dial">Ciferník</string>
     <string name="pages">Stránky</string>
@@ -64,4 +63,11 @@
     <string name="type">Názov mesta</string>
     <string name="offline">Bez pripojenia na internet</string>
     <string name="live">Animácia počasia</string>
+    <string name="remove">Odobrať</string>
+    <string name="gone">Ak chcete miniaplikáciu odobrať z plochy, podržte ju tam a presuňte na „Odstrániť“. Ak tam už nie je, odoberte tu jej nastavenia.</string>
+    <string name="added">Pridané na plochu. Nevidíte ju? Prejdite na poslednú stránku alebo klepnite sem</string>
+    <string name="lost">Plocha si miniaplikáciu neuložila. Pridajte ju znova</string>
+    <string name="missed">Miniaplikácia sa nezobrazila? Klepnite sem</string>
+    <string name="byhand">Plocha miniaplikáciu sama nepridala. Umiestnite ju ručne: podržte prázdne miesto na ploche, klepnite na „Miniaplikácie“, nájdite v zozname túto aplikáciu a presuňte miniaplikáciu na plochu.</string>
+    <string name="screen">Plocha</string>
 </resources>

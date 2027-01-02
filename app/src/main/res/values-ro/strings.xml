@@ -21,7 +21,6 @@
     <string name="why">Pentru ca widgetul să schimbe orașul când călătorești, alege „%s” în setări. Locația este rotunjită la aproximativ un kilometru și se folosește doar pentru vreme (Open-Meteo) și numele orașului.</string>
     <string name="open">Deschide</string>
     <string name="later">Nu acum</string>
-    <string name="hold">Ține apăsat pe un loc gol din ecranul de pornire, apoi atinge „Widgeturi”</string>
     <string name="mode">Aspect închis sau deschis</string>
     <string name="dial">Cadran</string>
     <string name="pages">Pagini</string>
@@ -64,4 +63,11 @@
     <string name="type">Numele orașului</string>
     <string name="offline">Fără conexiune la internet</string>
     <string name="live">Animația vremii</string>
+    <string name="remove">Elimină</string>
+    <string name="gone">Pentru a elimina un widget de pe ecranul de pornire, ține apăsat pe el acolo și trage-l la „Elimină”. Dacă nu mai este acolo, elimină-i setările aici.</string>
+    <string name="added">Adăugat pe ecranul de pornire. Nu îl vezi? Glisează până la ultima pagină sau atinge aici</string>
+    <string name="lost">Ecranul de pornire nu a păstrat widgetul. Adaugă-l din nou</string>
+    <string name="missed">Widgetul nu a apărut? Atinge aici</string>
+    <string name="byhand">Ecranul de pornire nu a adăugat singur widgetul. Pune-l manual: ține apăsat pe un loc gol din ecranul de pornire, atinge „Widgeturi”, găsește această aplicație în listă și trage widgetul pe ecran.</string>
+    <string name="screen">Ecran de pornire</string>
 </resources>

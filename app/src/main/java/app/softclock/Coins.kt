@@ -1,6 +1,7 @@
 package app.softclock
 
 import android.app.Activity
+import android.app.AlertDialog
 import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.content.Intent
@@ -121,8 +122,15 @@ class CoinSheet(
     companion object {
         /**
          * The city, the chart and the coin of that widget. `changed` is called after each choice.
+         * `name`: for the list of the app, where the settings of a widget that is gone can be
+         * removed.
          */
-        fun of(a: Activity, widget: Int, changed: () -> Unit = {}): CoinSheet {
+        fun of(
+            a: Activity,
+            widget: Int,
+            name: String? = null,
+            changed: () -> Unit = {},
+        ): CoinSheet {
             val s = Store(a, widget)
             val app = a.applicationContext
             val m = s.mood
@@ -163,6 +171,19 @@ class CoinSheet(
                     show()
                 }
                 .apply {
+                    if (name != null)
+                        beside(a.getString(R.string.remove)) {
+                            AlertDialog.Builder(a)
+                                .setTitle(name)
+                                .setMessage(a.getString(R.string.gone))
+                                .setPositiveButton(a.getString(R.string.remove)) { _, _ ->
+                                    dismiss()
+                                    Widgets.drop(app, widget)
+                                    changed()
+                                }
+                                .setNegativeButton(a.getString(R.string.later), null)
+                                .show()
+                        }
                     where()
                     above(sky) {
                         CitySheet.of(a, widget) {
@@ -206,6 +227,7 @@ class CoinActivity : Activity() {
         val id = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, 0)
         setResult(RESULT_OK, Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id))
         if (id == 0) return finish()
+        Widgets.back(this, id)
         sheet =
             CoinSheet.of(this, id).apply {
                 setOnDismissListener { if (!isChangingConfigurations) finish() }

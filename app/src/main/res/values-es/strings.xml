@@ -21,7 +21,6 @@
     <string name="why">Para que el widget cambie de ciudad cuando viajas, elige «%s» en los ajustes. La ubicación se redondea a un kilómetro aproximadamente y solo se usa para el clima (Open-Meteo) y el nombre de la ciudad.</string>
     <string name="open">Abrir</string>
     <string name="later">Ahora no</string>
-    <string name="hold">Mantén pulsado un espacio vacío de la pantalla de inicio y toca «Widgets»</string>
     <string name="mode">Oscuro o claro</string>
     <string name="dial">Esfera</string>
     <string name="pages">Páginas</string>
@@ -64,4 +63,11 @@
     <string name="type">Nombre de la ciudad</string>
     <string name="offline">Sin conexión a internet</string>
     <string name="live">Animación del clima</string>
+    <string name="remove">Quitar</string>
+    <string name="gone">Para quitar un widget de la pantalla de inicio, mantenlo pulsado allí y arrástralo a «Quitar». Si ya no está, quita aquí sus ajustes.</string>
+    <string name="added">Añadido a la pantalla de inicio. ¿No lo ves? Desliza hasta la última página o toca aquí</string>
+    <string name="lost">La pantalla de inicio no ha conservado el widget. Añádelo otra vez</string>
+    <string name="missed">¿No ha aparecido el widget? Toca aquí</string>
+    <string name="byhand">La pantalla de inicio no ha añadido el widget. Colócalo a mano: mantén pulsado un espacio vacío de la pantalla de inicio, toca «Widgets», busca esta aplicación en la lista y arrastra el widget a la pantalla.</string>
+    <string name="screen">Pantalla de inicio</string>
 </resources>

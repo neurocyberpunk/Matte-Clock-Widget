@@ -21,7 +21,6 @@
     <string name="why">Seyahat ederken widget’ın şehri kendisinin değiştirmesi için ayarlarda “%s” seçeneğini belirleyin. Konum yaklaşık bir kilometreye yuvarlanır ve yalnızca hava durumu (Open-Meteo) ile şehrin adı için kullanılır.</string>
     <string name="open">Aç</string>
     <string name="later">Şimdi değil</string>
-    <string name="hold">Ana ekranda boş bir yere basılı tutun, ardından “Widget’lar”a dokunun</string>
     <string name="mode">Koyu veya açık</string>
     <string name="dial">Kadran</string>
     <string name="pages">Sayfalar</string>
@@ -64,4 +63,11 @@
     <string name="type">Şehir adı</string>
     <string name="offline">İnternet bağlantısı yok</string>
     <string name="live">Hava durumu animasyonu</string>
+    <string name="remove">Kaldır</string>
+    <string name="gone">Bir widget’ı ana ekrandan kaldırmak için orada üzerine basılı tutup “Sil” seçeneğine sürükleyin. Artık orada değilse ayarlarını buradan kaldırın.</string>
+    <string name="added">Ana ekrana eklendi. Görmüyor musunuz? Son sayfaya kadar kaydırın veya buraya dokunun</string>
+    <string name="lost">Ana ekran widget’ı tutmadı. Lütfen yeniden ekleyin</string>
+    <string name="missed">Widget görünmedi mi? Buraya dokunun</string>
+    <string name="byhand">Ana ekran widget’ı kendisi eklemedi. Elle yerleştirin: ana ekranda boş bir yere basılı tutun, “Widget’lar”a dokunun, listede bu uygulamayı bulun ve widget’ı ekrana sürükleyin.</string>
+    <string name="screen">Ana ekran</string>
 </resources>

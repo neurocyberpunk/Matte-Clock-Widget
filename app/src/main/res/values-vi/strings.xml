@@ -21,7 +21,6 @@
     <string name="why">Để tiện ích tự đổi thành phố khi bạn di chuyển, hãy chọn “%s” trong phần cài đặt. Vị trí được làm tròn khoảng một kilômét và chỉ dùng cho thời tiết (Open-Meteo) và tên thành phố.</string>
     <string name="open">Mở</string>
     <string name="later">Để sau</string>
-    <string name="hold">Chạm và giữ chỗ trống trên màn hình chính, rồi nhấn “Tiện ích”</string>
     <string name="mode">Tối hoặc sáng</string>
     <string name="dial">Mặt số</string>
     <string name="pages">Lật trang</string>
@@ -64,4 +63,11 @@
     <string name="type">Tên thành phố</string>
     <string name="offline">Không có kết nối internet</string>
     <string name="live">Hiệu ứng thời tiết</string>
+    <string name="remove">Xóa</string>
+    <string name="gone">Để xóa tiện ích khỏi màn hình chính, hãy chạm và giữ tiện ích ở đó rồi kéo đến “Xóa”. Nếu tiện ích không còn ở đó, hãy xóa cài đặt của nó tại đây.</string>
+    <string name="added">Đã thêm vào màn hình chính. Không thấy? Hãy vuốt đến trang cuối cùng hoặc nhấn vào đây</string>
+    <string name="lost">Màn hình chính không giữ lại tiện ích. Hãy thêm lại</string>
+    <string name="missed">Tiện ích không xuất hiện? Nhấn vào đây</string>
+    <string name="byhand">Màn hình chính không tự thêm tiện ích. Hãy đặt bằng tay: chạm và giữ chỗ trống trên màn hình chính, nhấn “Tiện ích”, tìm ứng dụng này trong danh sách rồi kéo tiện ích ra màn hình.</string>
+    <string name="screen">Màn hình chính</string>
 </resources>

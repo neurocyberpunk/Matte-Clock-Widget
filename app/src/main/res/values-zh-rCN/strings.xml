@@ -21,7 +21,6 @@
     <string name="why">想让微件在您出行时自动切换城市，请在设置中选择“%s”。位置会取整到约一公里，仅用于天气 (Open-Meteo) 和城市名称。</string>
     <string name="open">打开</string>
     <string name="later">暂不</string>
-    <string name="hold">长按主屏幕空白处，然后点按“微件”</string>
     <string name="mode">深色或浅色</string>
     <string name="dial">表盘</string>
     <string name="pages">翻页</string>
@@ -64,4 +63,11 @@
     <string name="type">城市名称</string>
     <string name="offline">无网络连接</string>
     <string name="live">天气动画</string>
+    <string name="remove">移除</string>
+    <string name="gone">要从主屏幕移除微件，请在主屏幕上长按它并拖到“移除”。如果它已经不在那里，请在此处移除它的设置。</string>
+    <string name="added">已添加到主屏幕。没看到？请滑动到最后一页，或点按此处</string>
+    <string name="lost">主屏幕没有保留该微件，请再添加一次</string>
+    <string name="missed">微件没有出现？点按此处</string>
+    <string name="byhand">主屏幕没有自动添加微件，请手动放置：长按主屏幕空白处，点按“微件”，在列表中找到本应用，然后将微件拖到屏幕上。</string>
+    <string name="screen">主屏幕</string>
 </resources>

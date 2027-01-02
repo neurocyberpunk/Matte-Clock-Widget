@@ -21,7 +21,6 @@
     <string name="why">Velg «%s» i innstillingene, så bytter modulen by når du reiser. Posisjonen rundes av til omtrent en kilometer og brukes bare til været (Open-Meteo) og navnet på byen.</string>
     <string name="open">Åpne</string>
     <string name="later">Ikke nå</string>
-    <string name="hold">Hold fingeren på et tomt sted på startskjermen, og trykk på «Moduler»</string>
     <string name="mode">Mørkt eller lyst</string>
     <string name="dial">Urskive</string>
     <string name="pages">Blad</string>
@@ -64,4 +63,11 @@
     <string name="type">Navn på byen</string>
     <string name="offline">Ingen internettforbindelse</string>
     <string name="live">Væranimasjon</string>
+    <string name="remove">Fjern</string>
+    <string name="gone">Vil du fjerne en modul fra startskjermen, holder du fingeren på den der og drar den til «Fjern». Er den allerede borte, fjerner du innstillingene her.</string>
+    <string name="added">Lagt til på startskjermen. Ser du den ikke? Sveip til siste side eller trykk her</string>
+    <string name="lost">Startskjermen beholdt ikke modulen. Legg den til på nytt</string>
+    <string name="missed">Dukket ikke modulen opp? Trykk her</string>
+    <string name="byhand">Startskjermen la ikke til modulen selv. Plasser den for hånd: hold fingeren på et tomt sted på startskjermen, trykk på «Moduler», finn denne appen i listen og dra modulen til skjermen.</string>
+    <string name="screen">Startskjerm</string>
 </resources>

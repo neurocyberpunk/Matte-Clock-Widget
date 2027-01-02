@@ -21,7 +21,6 @@
     <string name="why">Perché il widget cambi città mentre viaggi, scegli «%s» nelle impostazioni. La posizione è arrotondata a circa un chilometro e serve solo per il meteo (Open-Meteo) e il nome della città.</string>
     <string name="open">Apri</string>
     <string name="later">Non ora</string>
-    <string name="hold">Tieni premuto uno spazio vuoto della schermata Home, poi tocca «Widget»</string>
     <string name="mode">Scuro o chiaro</string>
     <string name="dial">Quadrante</string>
     <string name="pages">Pagine</string>
@@ -64,4 +63,11 @@
     <string name="type">Nome della città</string>
     <string name="offline">Nessuna connessione a Internet</string>
     <string name="live">Animazione del meteo</string>
+    <string name="remove">Rimuovi</string>
+    <string name="gone">Per togliere un widget dalla schermata Home, tienilo premuto lì e trascinalo su «Rimuovi». Se non c’è più, rimuovi qui le sue impostazioni.</string>
+    <string name="added">Aggiunto alla schermata Home. Non lo vedi? Scorri fino all’ultima pagina o tocca qui</string>
+    <string name="lost">La schermata Home non ha mantenuto il widget. Aggiungilo di nuovo</string>
+    <string name="missed">Il widget non è apparso? Tocca qui</string>
+    <string name="byhand">La schermata Home non ha aggiunto il widget. Mettilo a mano: tieni premuto uno spazio vuoto della schermata Home, tocca «Widget», cerca questa app nell’elenco e trascina il widget sullo schermo.</string>
+    <string name="screen">Schermata Home</string>
 </resources>
